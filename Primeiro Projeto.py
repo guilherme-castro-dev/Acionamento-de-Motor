@@ -5,59 +5,50 @@ hz80 = False
 hz100 = False
 hz120 = False
 
-# Funções das frequências
-def frequencia(hz60):
-    return True
-def frequencia(hz80):
-    return True
-def frequencia(hz100):
-    return True
-def frequencia(hz120):
-    return True
+  
 
 # Função do Menu do Acionamento do Motor
-def acionamento():
-    global motor
+def acionamento(motor, opcao):
+
     while True:
-        comando = input('Enter a option: "Start", "Stop", "Frequency", "Exit", "Stats": ')
+        comando = input('Enter a option: "Start", "Stop", "Frequency", "Exit", "Status": ')
+
         if comando == 'Start' or comando == 'start':
             motor = True
             print('Motor ON/Ligado')
+
         elif comando == 'Stop' or comando == 'stop':
-            print('Motor OFF/Desligado')
             motor = False
-        elif comando == 'Exit' or comando == 'exit':
-            print('Leaving the program...')
-            break
+            print('Motor OFF/Desligado')
+            
         elif comando == 'Status' or comando == 'status':
-            print('Motor Stats/Status do Motor: ',"ON/Ligado" if motor == True else "OFF/Desligado")
+            if motor == True:
+                print('Motor Status: ON/Ligado')
+                print(f'Motor Frequency: {opcao}Hz')
+            else:
+                print('Motor Status: OFF/Desligado')
+
         elif comando == 'Frequency' or comando == 'frequency':
-             return True
-        else:
-            print('Invalid Command...')
+            if motor:
+                opcao = int(input('Enter a frequency: "60Hz", "80Hz", "100Hz", "120Hz": '))
+                if opcao == 60 or opcao == 80 or opcao == 100 or opcao == 120: 
+                    print(f'Motor Frequency: {opcao}Hz')
+                else:
+                    print('Invalid Command...')
 
-# Variaveis com as Funções    
-feq = acionamento()
-hz60 = frequencia(hz60)
-hz80 = frequencia(hz80)
-hz100 = frequencia(hz100)
-hz120 = frequencia(hz120)
+            else:
+                print('Motor OFF/Desligado, Please Turn On...')
 
-# Acionamento das frequências
-if feq == True:
-    opcao = input('Enter a frequency: "60Hz", "80Hz", "100Hz", "120Hz": ')
-    if opcao == '60Hz' or '60hz' or '60':
-        frequencia(hz60)
-        print('Motor Frequency: 60Hz')
-    elif opcao == '80Hz' or '80hz' or '80':
-        frequencia(hz80)
-        print('Motor Frequency: 80Hz')
-    elif opcao == '100Hz' or '100hz' or '100':
-        frequencia(hz100)
-        print('Motor Frequency: 100Hz')
-    elif opcao == '120Hz' or '120hz' or '120':
-        frequencia(hz120)
-        print('Motor Frequency: 120Hz')
-    else:
-        print('Invalid Command...')
+        elif comando == 'Exit' or comando == 'exit':
+            raise SystemExit('Leaving Program...')
+
+
+# Valores iniciais
+motor = False
+opcao = 0
+
+# Recebe os novos valores
+motor, opcao = acionamento(motor, opcao)
+
+# Começa o Programa
 acionamento()
